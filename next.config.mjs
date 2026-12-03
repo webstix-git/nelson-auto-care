@@ -7,6 +7,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Pre-launch: reinforce noindex beyond meta robots
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
         source: "/images/:path*",
         headers: [
           {
