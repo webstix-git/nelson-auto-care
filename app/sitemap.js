@@ -1,12 +1,4 @@
-import { SITE_URL, sitemapRoutes } from "@/lib/site";
-
+/** Pre-launch: return an empty sitemap so URLs are not advertised to crawlers. */
 export default function sitemap() {
-  const lastModified = new Date();
-
-  return sitemapRoutes.map((route) => ({
-    url: route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return [];
 }

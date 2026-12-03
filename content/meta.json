@@ -2,7 +2,7 @@
   "404": {
     "file": "404.html",
     "title": "Page Not Found | Nelson Auto Care La Crosse, WI",
-    "description": "Sorry, that page isn’t available. Return to Nelson Auto Care for auto repair in La Crosse, WI, or call 608-787-5400.",
+    "description": "The page you requested is unavailable or may have moved. Browse Nelson Auto Care pages and services to continue.",
     "bodyClass": ""
   },
   "about": {
@@ -61,8 +61,8 @@
   },
   "thank-you": {
     "file": "thank-you.html",
-    "title": "Thank You | Nelson Auto Care La Crosse, WI",
-    "description": "Thanks for contacting Nelson Auto Care. We’ll get back to you shortly. For urgent needs, call 608-787-5400.",
+    "title": "Contact - Thank You | Nelson Auto Care",
+    "description": "Thanks for contacting Nelson Auto Care. We will get in touch with you shortly.",
     "bodyClass": ""
   }
 }

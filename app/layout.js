@@ -18,6 +18,15 @@ export const metadata = {
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
+  // Pre-launch: do not index until explicitly re-enabled.
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
   formatDetection: {
     telephone: true,
     email: true,

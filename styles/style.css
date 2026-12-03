@@ -217,6 +217,7 @@ section{position:relative}
 .page-hero.page-hero-compact .container{padding-top:16px;padding-bottom:16px;flex:1 1 auto}
 .page-hero.page-hero-compact h1{margin-bottom:.25em}
 .page-hero.page-hero-compact .lead{margin-bottom:0}
+.page-hero.page-hero-thank h1{max-width:none;white-space:nowrap}
 .sec-copy{max-width:720px}
 .page-hero .ph-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
 .page-hero .stripe{margin-top:auto;position:relative;z-index:1;flex:0 0 auto}
@@ -453,9 +454,10 @@ a.tel-ic svg,a[href^="tel:"].tel-ic svg{width:1em;height:1em;flex:0 0 auto;fill:
 .sitemap-list a:hover{color:#8a6a00;text-decoration:underline}
 .sitemap-list .group-label{font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;margin-top:18px;font-size:1.25rem}
 .sitemap-list li:first-child .group-label{margin-top:0}
-.thank-box,.error-box{text-align:center;max-width:640px;margin:0 auto;padding:0}
-.thank-box h2{margin-bottom:.4em}
-.thank-box .lead{margin-bottom:0}
+.thank-box,.error-box{text-align:left;max-width:720px;margin:0;padding:0}
+.thank-box h2{margin:0 0 .35em;font-size:clamp(2.1rem,4.5vw,3.2rem)}
+.thank-box p{margin:0;font-size:1.05rem;color:#222}
+.error-box{text-align:center;margin:0 auto}
 .thank-box .btn-row{margin-top:22px}
 .sec-compact{padding:clamp(28px,4vw,44px) 0}
 .error-box .mark{display:inline-grid;place-items:center;width:72px;height:72px;background:var(--yellow);color:#000;font-family:var(--head);font-weight:800;font-size:2rem;margin-bottom:22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
@@ -544,6 +546,7 @@ a.tel-ic svg,a[href^="tel:"].tel-ic svg{width:1em;height:1em;flex:0 0 auto;fill:
   .page-hero .container{padding-top:28px;padding-bottom:36px;padding-right:max(16px,24%);flex:0 1 auto}
   .page-hero-photo .container{padding-right:16px}
   .page-hero h1{font-size:clamp(2.35rem,11vw,3.4rem);max-width:12ch}
+  .page-hero.page-hero-thank h1{max-width:none;font-size:clamp(1.85rem,7.5vw,3.2rem);white-space:nowrap}
   .page-hero .lead{max-width:min(36ch,100%)}
   .page-hero-photo .lead{max-width:62ch}
   .page-hero-photo{min-height:calc(300px + var(--chrome-h))}
