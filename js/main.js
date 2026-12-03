@@ -136,14 +136,30 @@
     }
   }
 
-  // Contact form validation + redirect to thank-you
+  // Contact form validation + submit to Supabase endpoint
   var form=document.getElementById('contact-form');
   if(form){
     var err=document.getElementById('form-error');
+    var submitBtn=form.querySelector('button[type="submit"]');
     var required=['name','phone','email','vehicle','service'];
+    var endpoint=form.getAttribute('action')||'https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/197a134e-fc08-43c9-9c85-9da89f3c4190';
+    var submitting=false;
     function clearErrors(){
       form.querySelectorAll('.field.is-invalid').forEach(function(el){el.classList.remove('is-invalid')});
       if(err)err.classList.remove('show');
+    }
+    function setSubmitting(state){
+      submitting=state;
+      if(!submitBtn)return;
+      var defaultLabel=submitBtn.getAttribute('data-default-label')||'Send Request';
+      submitBtn.disabled=state;
+      submitBtn.setAttribute('aria-busy',state?'true':'false');
+      submitBtn.textContent=state?'Sending…':defaultLabel;
+    }
+    function showError(message){
+      if(!err)return;
+      err.textContent=message;
+      err.classList.add('show');
     }
     required.forEach(function(name){
       var input=form.elements[name];
@@ -161,6 +177,7 @@
     });
     form.addEventListener('submit',function(e){
       e.preventDefault();
+      if(submitting)return;
       clearErrors();
       var invalid=[];
       required.forEach(function(name){
@@ -178,16 +195,37 @@
         }
       });
       if(invalid.length){
-        if(err){
-          err.textContent=invalid.some(function(el){return el.name==='email' && el.value.trim()})
-            ?'Please enter a valid email address.'
-            :'Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional.';
-          err.classList.add('show');
-        }
+        showError(invalid.some(function(el){return el.name==='email' && el.value.trim()})
+          ?'Please enter a valid email address.'
+          :'Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional.');
         invalid[0].focus();
         return;
       }
-      window.location.href='thank-you.html';
+      var formData=new FormData(form);
+      ['name','phone','email','vehicle','service','message'].forEach(function(key){
+        var raw=formData.get(key);
+        var value=typeof raw==='string'?raw.trim():'';
+        if(value)formData.set(key,value);
+        else formData.delete(key);
+      });
+      formData.set('form_submitted_from',window.location.href);
+      formData.set('source','contact-page');
+      setSubmitting(true);
+      fetch(endpoint,{
+        method:'POST',
+        headers:{Accept:'application/json'},
+        body:formData
+      }).then(function(res){
+        return res.json().catch(function(){return null}).then(function(data){
+          if(!res.ok||(data&&(data.success===false||data.success==='false'))){
+            throw new Error((data&&(data.error||data.message))||'Submission failed');
+          }
+          window.location.href=(data&&(data.redirect_url||data.redirect))||'/thank-you';
+        });
+      }).catch(function(){
+        setSubmitting(false);
+        showError('Something went wrong sending your request. Please try again or call 608-787-5400.');
+      });
     });
   }
 })();

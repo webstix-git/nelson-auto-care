@@ -220,11 +220,33 @@ export default function SiteEffects({ children }) {
     const form = document.getElementById("contact-form");
     if (form) {
       const err = document.getElementById("form-error");
+      const submitBtn = form.querySelector('button[type="submit"]');
       const required = ["name", "phone", "email", "vehicle", "service"];
+      const endpoint =
+        form.getAttribute("action") ||
+        "https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/197a134e-fc08-43c9-9c85-9da89f3c4190";
+      let submitting = false;
+
       function clearErrors() {
         form.querySelectorAll(".field.is-invalid").forEach((el) => el.classList.remove("is-invalid"));
         if (err) err.classList.remove("show");
       }
+
+      function setSubmitting(state) {
+        submitting = state;
+        if (!submitBtn) return;
+        const defaultLabel = submitBtn.getAttribute("data-default-label") || "Send Request";
+        submitBtn.disabled = state;
+        submitBtn.setAttribute("aria-busy", state ? "true" : "false");
+        submitBtn.textContent = state ? "Sending…" : defaultLabel;
+      }
+
+      function showError(message) {
+        if (!err) return;
+        err.textContent = message;
+        err.classList.add("show");
+      }
+
       const fieldListeners = [];
       required.forEach((name) => {
         const input = form.elements[name];
@@ -238,8 +260,10 @@ export default function SiteEffects({ children }) {
         input.addEventListener("change", onInput);
         fieldListeners.push([input, onInput]);
       });
-      const onSubmit = (e) => {
+
+      const onSubmit = async (e) => {
         e.preventDefault();
+        if (submitting) return;
         clearErrors();
         const invalid = [];
         required.forEach((name) => {
@@ -257,16 +281,47 @@ export default function SiteEffects({ children }) {
           }
         });
         if (invalid.length) {
-          if (err) {
-            err.textContent = invalid.some((el) => el.name === "email" && el.value.trim())
+          showError(
+            invalid.some((el) => el.name === "email" && el.value.trim())
               ? "Please enter a valid email address."
-              : "Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional.";
-            err.classList.add("show");
-          }
+              : "Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional."
+          );
           invalid[0].focus();
           return;
         }
-        window.location.href = "/thank-you";
+
+        const formData = new FormData(form);
+        // Normalize values and drop empty optional fields
+        ["name", "phone", "email", "vehicle", "service", "message"].forEach((key) => {
+          const raw = formData.get(key);
+          const value = typeof raw === "string" ? raw.trim() : "";
+          if (value) formData.set(key, value);
+          else formData.delete(key);
+        });
+        formData.set("form_submitted_from", window.location.href);
+        formData.set("source", "contact-page");
+
+        setSubmitting(true);
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: formData,
+          });
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (_) {
+            data = null;
+          }
+          if (!res.ok || data?.success === false || data?.success === "false") {
+            throw new Error(data?.error || data?.message || "Submission failed");
+          }
+          window.location.href = data?.redirect_url || data?.redirect || "/thank-you";
+        } catch (_) {
+          setSubmitting(false);
+          showError("Something went wrong sending your request. Please try again or call 608-787-5400.");
+        }
       };
       form.addEventListener("submit", onSubmit);
       cleanups.push(() => {

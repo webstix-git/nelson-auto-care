@@ -93,6 +93,7 @@ p{margin:0 0 1em;font-size:18px}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.2rem;line-height:1;padding:17px 30px;border:0;cursor:pointer;text-decoration:none;background:var(--yellow);color:#000;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .15s,color .15s,transform .15s,padding .2s ease,font-size .2s ease}
 .btn:hover{background:#fff;color:#000;transform:translateY(-2px)}
 .btn:focus-visible{background:#fff;color:#000;outline:none;text-decoration:underline}
+.btn:disabled,.btn[aria-busy="true"]{opacity:.72;cursor:wait;transform:none;pointer-events:none}
 /* Keep yellow CTAs readable on light surfaces */
 .sec-paper .btn:not(.dark):not(.ghost):hover,
 .sec-white .btn:not(.dark):not(.ghost):hover,
