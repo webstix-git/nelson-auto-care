@@ -1,15 +1,21 @@
 import HtmlMain from "@/components/HtmlMain";
-import { getPageHtml, getMeta } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { getPageHtml } from "@/lib/content";
+import { buildPageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
-const meta = getMeta()["privacy-policy"];
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("privacy-policy");
 
 export default function Page() {
   const html = getPageHtml("privacy-policy");
-  return <HtmlMain html={html} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
+      <HtmlMain html={html} />
+    </>
+  );
 }

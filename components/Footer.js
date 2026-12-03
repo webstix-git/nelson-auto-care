@@ -10,12 +10,12 @@ export default function Footer() {
       <div className="container">
         <div className="foot-grid">
           <div className="foot-brand">
-            <img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="141" height="47" />
+            <picture><source srcSet="/images/logo.webp" type="image/webp" /><img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="141" height="24" decoding="async" /></picture>
             <p className="tagline">Service is the Difference.</p>
             <p>Quality auto repair and maintenance services in La Crosse, WI.</p>
           </div>
           <div>
-            <h4>Quick Links</h4>
+            <p className="foot-heading">Quick Links</p>
             <ul className="foot-links">
               <li>
                 <a href={routes.home}>Home</a>
@@ -35,7 +35,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Our Services</h4>
+            <p className="foot-heading">Our Services</p>
             <ul className="foot-links">
               <li>
                 <a href={`${routes.services}#maintenance`}>Routine Maintenance</a>
@@ -58,7 +58,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Contact Us</h4>
+            <p className="foot-heading">Contact Us</p>
             <ul className="foot-contact">
               <li>
                 <span className="ic" aria-hidden="true">

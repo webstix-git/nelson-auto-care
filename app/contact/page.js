@@ -1,15 +1,24 @@
 import HtmlMain from "@/components/HtmlMain";
-import { getPageHtml, getMeta } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { getPageHtml } from "@/lib/content";
+import { buildPageMetadata, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 
-const meta = getMeta()["contact"];
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("contact");
 
 export default function Page() {
   const html = getPageHtml("contact");
-  return <HtmlMain html={html} />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          localBusinessJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact Us", path: "/contact" },
+          ]),
+        ]}
+      />
+      <HtmlMain html={html} />
+    </>
+  );
 }

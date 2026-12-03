@@ -1,15 +1,24 @@
 import HtmlMain from "@/components/HtmlMain";
-import { getPageHtml, getMeta } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { getPageHtml } from "@/lib/content";
+import { buildPageMetadata, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 
-const meta = getMeta()["ai-readiness-service-index"];
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("ai-readiness-service-index");
 
 export default function Page() {
   const html = getPageHtml("ai-readiness-service-index");
-  return <HtmlMain html={html} />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          localBusinessJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "AI Readiness Service Index", path: "/ai-readiness-service-index" },
+          ]),
+        ]}
+      />
+      <HtmlMain html={html} />
+    </>
+  );
 }

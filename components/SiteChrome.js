@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { navItems, routes } from "@/lib/routes";
-import { PhoneIcon } from "./Icons";
+import { PhoneIcon, PinIcon } from "./Icons";
 
 const MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=4131+Mormon+Coulee+Ct+La+Crosse+WI+54601";
@@ -21,6 +21,7 @@ export default function SiteChrome() {
         <div className="container">
           <div className="group topbar-end">
             <a href={MAP_URL} target="_blank" rel="noopener">
+              <PinIcon />
               Get Directions
             </a>
             <span className="pipe" aria-hidden="true">
@@ -36,7 +37,7 @@ export default function SiteChrome() {
       <header className="site-header">
         <div className="container">
           <a className="brand" href={routes.home} aria-label="Nelson's Auto Care home">
-            <img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="180" height="60" />
+            <picture><source srcSet="/images/logo.webp" type="image/webp" /><img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="180" height="30" decoding="async" /></picture>
           </a>
           <button className="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
             <span></span>

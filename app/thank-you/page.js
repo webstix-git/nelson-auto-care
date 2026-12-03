@@ -1,13 +1,8 @@
 import HtmlMain from "@/components/HtmlMain";
-import { getPageHtml, getMeta } from "@/lib/content";
+import { getPageHtml } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-const meta = getMeta()["thank-you"];
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("thank-you");
 
 export default function Page() {
   const html = getPageHtml("thank-you");

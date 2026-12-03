@@ -4,14 +4,25 @@ import Footer from "@/components/Footer";
 import Callbar from "@/components/Callbar";
 import SiteEffects from "@/components/SiteEffects";
 import BodyClass from "@/components/BodyClass";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nelson Auto Care | Auto Repair in La Crosse, WI",
+    default: "Nelson Auto Care | Honest Auto Repair in La Crosse, WI",
     template: "%s",
   },
   description:
-    "Nelson Auto Care: honest, quality auto repair in La Crosse, WI. Maintenance, brakes, suspension, wheel alignments, pre-purchase and state inspections. Service is the Difference.",
+    "Honest auto repair in La Crosse, WI—maintenance, brakes, suspension, alignments, and inspections. Loaner cars available. Service is the Difference.",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
   other: {
     "theme-color": "#000000",
   },

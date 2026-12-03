@@ -1,11 +1,8 @@
 import HtmlMain from "@/components/HtmlMain";
-import { getPageHtml, getMeta } from "@/lib/content";
+import { getPageHtml } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: getMeta()["404"].title,
-  description: getMeta()["404"].description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("404");
 
 export default function NotFound() {
   const html = getPageHtml("404");

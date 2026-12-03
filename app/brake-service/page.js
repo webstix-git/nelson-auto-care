@@ -1,15 +1,36 @@
 import HtmlMain from "@/components/HtmlMain";
+import JsonLd from "@/components/JsonLd";
 import { getPageHtml, getMeta } from "@/lib/content";
+import {
+  buildPageMetadata,
+  breadcrumbJsonLd,
+  localBusinessJsonLd,
+  servicePageJsonLd,
+} from "@/lib/seo";
 
-const meta = getMeta()["brake-service"];
-
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  other: { "theme-color": "#000000" },
-};
+export const metadata = buildPageMetadata("brake-service");
 
 export default function Page() {
   const html = getPageHtml("brake-service");
-  return <HtmlMain html={html} />;
+  const meta = getMeta()["brake-service"];
+  return (
+    <>
+      <JsonLd
+        data={[
+          localBusinessJsonLd(),
+          servicePageJsonLd({
+            name: "Brake Service & Repair",
+            description: meta.description,
+            path: "/brake-service",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: "Brake Service & Repair", path: "/brake-service" },
+          ]),
+        ]}
+      />
+      <HtmlMain html={html} />
+    </>
+  );
 }
