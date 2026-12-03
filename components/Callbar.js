@@ -1,7 +1,7 @@
 export default function Callbar() {
   return (
     <div className="callbar">
-      <a href="tel:+16085191437">Call: 608-519-1437</a>
+      <a href="tel:+16087875400">Call: 608-787-5400</a>
     </div>
   );
 }

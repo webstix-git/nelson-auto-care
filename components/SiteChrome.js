@@ -81,9 +81,9 @@ export default function SiteChrome() {
                 </a>
               );
             })}
-            <a className="btn sm" href="tel:+16085191437">
+            <a className="btn sm" href="tel:+16087875400">
               <PhoneIcon />
-              Call 608-519-1437
+              Call 608-787-5400
             </a>
           </nav>
         </div>

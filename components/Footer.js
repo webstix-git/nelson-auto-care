@@ -65,7 +65,7 @@ export default function Footer() {
                   <FootPhoneIcon />
                 </span>
                 <div>
-                  <a href="tel:+16085191437">608-519-1437</a>
+                  <a href="tel:+16087875400">608-787-5400</a>
                 </div>
               </li>
               <li>

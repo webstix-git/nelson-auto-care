@@ -13,7 +13,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   name: "Nelson Auto Care",
-  telephone: "+1-608-519-1437",
+  telephone: "+1-608-787-5400",
   email: "valvoline2006@gmail.com",
   address: {
     "@type": "PostalAddress",
