@@ -1,5 +1,6 @@
 import { routes } from "@/lib/routes";
-import { FootPhoneIcon, FootPinIcon, FootClockIcon } from "./Icons";
+import { BUSINESS } from "@/lib/site";
+import { FootPhoneIcon, FootPinIcon, FootMailIcon, FootClockIcon } from "./Icons";
 
 export default function Footer() {
   return (
@@ -82,6 +83,14 @@ export default function Footer() {
                     <br />
                     La Crosse, WI 54601
                   </a>
+                </div>
+              </li>
+              <li>
+                <span className="ic" aria-hidden="true">
+                  <FootMailIcon />
+                </span>
+                <div>
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
                 </div>
               </li>
               <li>

@@ -63,3 +63,11 @@ export function FootClockIcon() {
     </svg>
   );
 }
+
+export function FootMailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 5h18v14H3zM3 6l9 7 9-7" />
+    </svg>
+  );
+}
