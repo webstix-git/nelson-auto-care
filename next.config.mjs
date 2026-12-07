@@ -7,12 +7,11 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // Pre-launch: reinforce noindex beyond meta robots
         source: "/:path*",
         headers: [
           {
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
           },
         ],
       },
@@ -22,6 +21,15 @@ const nextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/thank-you",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
           },
         ],
       },

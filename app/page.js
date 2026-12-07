@@ -14,6 +14,13 @@ export default function HomePage() {
   const html = getPageHtml("home");
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero-mechanic.webp"
+        type="image/webp"
+        fetchPriority="high"
+      />
       <JsonLd
         data={[
           localBusinessJsonLd(),

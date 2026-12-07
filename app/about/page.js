@@ -1,7 +1,12 @@
 import HtmlMain from "@/components/HtmlMain";
 import JsonLd from "@/components/JsonLd";
 import { getPageHtml } from "@/lib/content";
-import { buildPageMetadata, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
+import {
+  aboutPageJsonLd,
+  buildPageMetadata,
+  breadcrumbJsonLd,
+  localBusinessJsonLd,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata("about");
 
@@ -12,6 +17,7 @@ export default function Page() {
       <JsonLd
         data={[
           localBusinessJsonLd(),
+          aboutPageJsonLd(),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "About Us", path: "/about" },

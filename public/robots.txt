@@ -1,4 +1,0 @@
-# Pre-launch: keep this site out of search results
-User-agent: *
-Disallow: /
-Noindex: /
