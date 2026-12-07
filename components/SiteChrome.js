@@ -37,7 +37,7 @@ export default function SiteChrome() {
       <header className="site-header">
         <div className="container">
           <a className="brand" href={routes.home} aria-label="Nelson's Auto Care home">
-            <picture><source srcSet="/images/logo.webp" type="image/webp" /><img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="180" height="30" decoding="async" /></picture>
+            <picture><source srcSet="/images/logo.webp" type="image/webp" /><img src="/images/logo.png" alt={"Nelson\u2019s Auto Care"} width="372" height="62" decoding="async" /></picture>
           </a>
           <button className="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
             <span></span>

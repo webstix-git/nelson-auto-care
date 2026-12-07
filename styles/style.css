@@ -54,7 +54,7 @@ html.is-scrolled .site-header{background:var(--black);border-bottom:3px solid va
 .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:118px;position:relative}
 .brand{display:flex;align-items:center;flex:0 0 auto;line-height:0;background:transparent}
 .brand picture{display:contents}
-.brand img{height:72px;width:auto;background:transparent;transform-origin:left center}
+.brand img{height:62px;width:auto;background:transparent;transform-origin:left center}
 .nav{display:flex;align-items:center;justify-content:flex-end;margin-left:auto;gap:8px}
 .nav a.link{white-space:nowrap;font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:20px;color:#fff;text-decoration:none;padding:12px 8px;position:relative}
 /* Animate chrome only after first paint is settled */
@@ -85,7 +85,7 @@ html.chrome-ready .nav .btn.sm{transition:background .15s,color .15s,transform .
 @media (min-width:1101px){.site-chrome.is-scrolled .site-header .container,
   html.is-scrolled .site-header .container{min-height:84px}
   .site-chrome.is-scrolled .brand img,
-  html.is-scrolled .brand img{height:48px;transform:none}
+  html.is-scrolled .brand img{height:40px;transform:none}
   .site-chrome.is-scrolled .nav a.link,
   html.is-scrolled .nav a.link{font-size:16px;padding:8px 6px}
   .site-chrome.is-scrolled .nav .btn,
