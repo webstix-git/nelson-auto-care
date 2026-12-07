@@ -230,10 +230,31 @@ export default function SiteEffects({ children }) {
       const err = document.getElementById("form-error");
       const submitBtn = form.querySelector('button[type="submit"]');
       const required = ["name", "phone", "email", "vehicle", "service"];
-      const endpoint =
-        form.getAttribute("action") ||
-        "https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/197a134e-fc08-43c9-9c85-9da89f3c4190";
+      const endpoint = form.getAttribute("action") || "/api/contact";
       let submitting = false;
+      const turnstileEl = form.querySelector(".cf-turnstile");
+
+      function ensureTurnstile() {
+        if (!turnstileEl || !window.turnstile) return;
+        if (turnstileEl.querySelector("iframe") || turnstileEl.dataset.widgetId) return;
+        const widgetId = window.turnstile.render(turnstileEl, {
+          sitekey: turnstileEl.getAttribute("data-sitekey"),
+          theme: turnstileEl.getAttribute("data-theme") || "light",
+        });
+        turnstileEl.dataset.widgetId = String(widgetId);
+      }
+
+      let turnstileTries = 0;
+      const turnstileTimer = setInterval(() => {
+        turnstileTries += 1;
+        if (window.turnstile) {
+          ensureTurnstile();
+          clearInterval(turnstileTimer);
+        } else if (turnstileTries > 50) {
+          clearInterval(turnstileTimer);
+        }
+      }, 100);
+      cleanups.push(() => clearInterval(turnstileTimer));
 
       function clearErrors() {
         form.querySelectorAll(".field.is-invalid").forEach((el) => el.classList.remove("is-invalid"));
@@ -309,6 +330,19 @@ export default function SiteEffects({ children }) {
         formData.set("form_submitted_from", window.location.href);
         formData.set("source", "contact-page");
 
+        const turnstileToken =
+          (typeof formData.get("cf-turnstile-response") === "string"
+            ? formData.get("cf-turnstile-response").trim()
+            : "") ||
+          (window.turnstile && form.querySelector(".cf-turnstile")
+            ? window.turnstile.getResponse(form.querySelector(".cf-turnstile"))
+            : "");
+        if (!turnstileToken) {
+          showError("Please complete the verification check before sending.");
+          return;
+        }
+        formData.set("cf-turnstile-response", turnstileToken);
+
         setSubmitting(true);
         try {
           const res = await fetch(endpoint, {
@@ -328,6 +362,9 @@ export default function SiteEffects({ children }) {
           window.location.href = data?.redirect_url || data?.redirect || "/thank-you";
         } catch (_) {
           setSubmitting(false);
+          if (window.turnstile && form.querySelector(".cf-turnstile")) {
+            window.turnstile.reset(form.querySelector(".cf-turnstile"));
+          }
           showError("Something went wrong sending your request. Please try again or call 608-787-5400.");
         }
       };

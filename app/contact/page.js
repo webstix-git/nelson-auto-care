@@ -1,3 +1,4 @@
+import Script from "next/script";
 import HtmlMain from "@/components/HtmlMain";
 import JsonLd from "@/components/JsonLd";
 import { getPageHtml } from "@/lib/content";
@@ -14,6 +15,12 @@ export default function Page() {
   const html = getPageHtml("contact");
   return (
     <>
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        strategy="afterInteractive"
+        async
+        defer
+      />
       <JsonLd
         data={[
           localBusinessJsonLd(),

@@ -370,6 +370,8 @@ section{position:relative}
 .contact-aside .hours-note{margin:0;font-size:16px;line-height:1.35;color:#000}
 .contact-aside .info-list a{color:var(--ink)}
 .contact-aside .info-list a:hover{color:#b08500}
+.turnstile-field{margin-top:4px;margin-bottom:22px}
+.turnstile-field .cf-turnstile{display:inline-block;max-width:100%}
 .field{margin-bottom:18px}
 .field label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
 .field .req,.note .req{color:#b00000;font-weight:800}

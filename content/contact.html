@@ -6,7 +6,7 @@
 
 
 <section class="sec sec-white on-light contact-main"><div class="container"><div class="split contact-split">
- <form class="form" id="contact-form" novalidate action="https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/197a134e-fc08-43c9-9c85-9da89f3c4190" method="post">
+ <form class="form" id="contact-form" novalidate action="/api/contact" method="post">
  <h2>Request Service</h2>
  <p class="note">Fields Marked With An Asterisk (<span class="req">*</span>) Are Required.</p>
  <div class="form-error" id="form-error" role="alert">Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional.</div>
@@ -16,6 +16,9 @@
  <div class="row2"><div class="field"><label for="vehicle">Vehicle <span class="req">*</span></label><input id="vehicle" name="vehicle" placeholder="e.g. 2018 Ford F-150" required></div>
  <div class="field"><label for="service">Service Needed <span class="req">*</span></label><select id="service" name="service" required><option value="">Select A Service</option><option value="Brake Service">Brake Service</option><option value="Routine Maintenance">Routine Maintenance</option><option value="Wheel Alignment">Wheel Alignment</option><option value="Suspension">Suspension</option><option value="Pre-Purchase Inspection">Pre-Purchase Inspection</option><option value="State Inspection">State Inspection</option><option value="Not Sure / Need A Diagnosis">Not Sure / Need A Diagnosis</option><option value="Other">Other</option></select></div></div>
  <div class="field"><label for="message">Service Details</label><textarea id="message" name="message" placeholder="Noises, Warning Lights, Symptoms, Preferred Day…"></textarea></div>
+ <div class="field turnstile-field">
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAF5rO251upJOlxMq" data-theme="light"></div>
+ </div>
  <button class="btn" type="submit" data-default-label="Send Request">Send Request</button>
  </form>
  <div class="contact-aside">
