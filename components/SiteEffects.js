@@ -125,6 +125,7 @@ export default function SiteEffects({ children }) {
       if (!scrolled && y > 60) scrolled = true;
       else if (scrolled && y < 20) scrolled = false;
       if (chrome) chrome.classList.toggle("is-scrolled", scrolled);
+      document.documentElement.classList.toggle("is-scrolled", scrolled);
       if (!scrolled) setChromeH();
       scrollBtn.classList.toggle("show", y > 400);
     }
@@ -133,11 +134,18 @@ export default function SiteEffects({ children }) {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
+    // Settle chrome height / scrolled state before enabling transitions + smooth scroll
     setChromeH();
     onScroll();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add("chrome-ready");
+      });
+    });
     cleanups.push(() => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      document.documentElement.classList.remove("chrome-ready");
     });
 
     try {

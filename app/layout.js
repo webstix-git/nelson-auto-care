@@ -47,6 +47,11 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var w=window.innerWidth||0;document.documentElement.style.setProperty("--chrome-h",(w<=640?148:w<=1100?132:158)+"px");if((window.scrollY||0)>60)document.documentElement.classList.add("is-scrolled");})();`,
+          }}
+        />
       </head>
       <body>
         <BodyClass />
