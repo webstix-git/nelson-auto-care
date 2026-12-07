@@ -8,7 +8,12 @@ import {
   breadcrumbJsonLd,
 } from "@/lib/seo";
 
-export const metadata = buildPageMetadata("home");
+export const metadata = {
+  ...buildPageMetadata("home"),
+  verification: {
+    google: "j9BqJitLtvwDHv7AjiTiEEMVTEfCDq5RRAg_DvgjHb0",
+  },
+};
 
 export default function HomePage() {
   const html = getPageHtml("home");
