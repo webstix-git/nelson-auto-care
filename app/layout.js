@@ -62,6 +62,12 @@ export default function RootLayout({ children }) {
             __html: `(function(){var w=window.innerWidth||0;document.documentElement.style.setProperty("--chrome-h",(w<=640?148:w<=1100?132:158)+"px");if((window.scrollY||0)>60)document.documentElement.classList.add("is-scrolled");})();`,
           }}
         />
+        <script
+          defer
+          data-site="9b94c208f7c14cc2"
+          data-endpoint="https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/track-event"
+          src="https://midwestfamilyportal.com/track.js"
+        />
       </head>
       <body>
         <BodyClass />
