@@ -142,8 +142,27 @@
     var err=document.getElementById('form-error');
     var submitBtn=form.querySelector('button[type="submit"]');
     var required=['name','phone','email','vehicle','service'];
+    var fieldLabels={name:'Name',phone:'Phone number',email:'Email',vehicle:'Vehicle',service:'Service needed'};
+    var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     var endpoint=form.getAttribute('action')||'https://ywwxvriolxwuqcwjaluh.supabase.co/functions/v1/form-submit/197a134e-fc08-43c9-9c85-9da89f3c4190';
     var submitting=false;
+    function formatMissingMessage(missingNames){
+      var labels=missingNames.map(function(n){return fieldLabels[n]||n});
+      if(labels.length===1)return 'Please fill: '+labels[0]+'.';
+      return 'Please fill: '+labels.slice(0,-1).join(', ')+' and '+labels[labels.length-1]+'.';
+    }
+    function getValidationState(){
+      var missing=[];
+      var invalidEmail=false;
+      required.forEach(function(name){
+        var input=form.elements[name];
+        if(!input)return;
+        var val=(input.value||'').toString().trim();
+        if(!val)missing.push(name);
+        else if(name==='email' && !emailRe.test(val))invalidEmail=true;
+      });
+      return {missing:missing,invalidEmail:invalidEmail};
+    }
     function clearErrors(){
       form.querySelectorAll('.field.is-invalid').forEach(function(el){el.classList.remove('is-invalid')});
       if(err)err.classList.remove('show');
@@ -164,22 +183,27 @@
     required.forEach(function(name){
       var input=form.elements[name];
       if(!input)return;
-      input.addEventListener('input',function(){
+      var onInput=function(){
         var field=input.closest('.field');
-        if(field && input.value.toString().trim())field.classList.remove('is-invalid');
-        if(form.querySelectorAll('.field.is-invalid').length===0 && err)err.classList.remove('show');
-      });
-      input.addEventListener('change',function(){
-        var field=input.closest('.field');
-        if(field && input.value.toString().trim())field.classList.remove('is-invalid');
-        if(form.querySelectorAll('.field.is-invalid').length===0 && err)err.classList.remove('show');
-      });
+        var val=(input.value||'').toString().trim();
+        var isValid=name==='email'?(val && emailRe.test(val)):Boolean(val);
+        if(field && isValid)field.classList.remove('is-invalid');
+        if(err && err.classList.contains('show')){
+          var state=getValidationState();
+          if(state.missing.length)showError(formatMissingMessage(state.missing));
+          else if(state.invalidEmail)showError('Please enter a valid email address.');
+          else err.classList.remove('show');
+        }
+      };
+      input.addEventListener('input',onInput);
+      input.addEventListener('change',onInput);
     });
     form.addEventListener('submit',function(e){
       e.preventDefault();
       if(submitting)return;
       clearErrors();
       var invalid=[];
+      var missing=[];
       required.forEach(function(name){
         var input=form.elements[name];
         if(!input)return;
@@ -188,16 +212,17 @@
           var field=input.closest('.field');
           if(field)field.classList.add('is-invalid');
           invalid.push(input);
-        }else if(name==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+          missing.push(name);
+        }else if(name==='email' && !emailRe.test(val)){
           var field=input.closest('.field');
           if(field)field.classList.add('is-invalid');
           invalid.push(input);
         }
       });
       if(invalid.length){
-        showError(invalid.some(function(el){return el.name==='email' && el.value.trim()})
-          ?'Please enter a valid email address.'
-          :'Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional.');
+        showError(missing.length
+          ?formatMissingMessage(missing)
+          :'Please enter a valid email address.');
         invalid[0].focus();
         return;
       }

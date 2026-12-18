@@ -230,7 +230,37 @@ export default function SiteEffects({ children }) {
       const err = document.getElementById("form-error");
       const submitBtn = form.querySelector('button[type="submit"]');
       const required = ["name", "phone", "email", "vehicle", "service"];
+      const fieldLabels = {
+        name: "Name",
+        phone: "Phone number",
+        email: "Email",
+        vehicle: "Vehicle",
+        service: "Service needed",
+      };
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const endpoint = form.getAttribute("action") || "/api/contact";
+
+      function formatMissingMessage(missingNames) {
+        const labels = missingNames.map((n) => fieldLabels[n] || n);
+        if (labels.length === 1) return `Please fill: ${labels[0]}.`;
+        return `Please fill: ${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}.`;
+      }
+
+      function getValidationState() {
+        const missing = [];
+        let invalidEmail = false;
+        required.forEach((name) => {
+          const input = form.elements[name];
+          if (!input) return;
+          const val = (input.value || "").toString().trim();
+          if (!val) {
+            missing.push(name);
+          } else if (name === "email" && !emailRe.test(val)) {
+            invalidEmail = true;
+          }
+        });
+        return { missing, invalidEmail };
+      }
       let submitting = false;
       const turnstileEl = form.querySelector(".cf-turnstile");
 
@@ -282,8 +312,19 @@ export default function SiteEffects({ children }) {
         if (!input) return;
         const onInput = () => {
           const field = input.closest(".field");
-          if (field && input.value.toString().trim()) field.classList.remove("is-invalid");
-          if (form.querySelectorAll(".field.is-invalid").length === 0 && err) err.classList.remove("show");
+          const val = (input.value || "").toString().trim();
+          const isValid = name === "email" ? val && emailRe.test(val) : Boolean(val);
+          if (field && isValid) field.classList.remove("is-invalid");
+          if (err && err.classList.contains("show")) {
+            const { missing, invalidEmail } = getValidationState();
+            if (missing.length) {
+              showError(formatMissingMessage(missing));
+            } else if (invalidEmail) {
+              showError("Please enter a valid email address.");
+            } else {
+              err.classList.remove("show");
+            }
+          }
         };
         input.addEventListener("input", onInput);
         input.addEventListener("change", onInput);
@@ -295,6 +336,7 @@ export default function SiteEffects({ children }) {
         if (submitting) return;
         clearErrors();
         const invalid = [];
+        const missing = [];
         required.forEach((name) => {
           const input = form.elements[name];
           if (!input) return;
@@ -303,7 +345,8 @@ export default function SiteEffects({ children }) {
             const field = input.closest(".field");
             if (field) field.classList.add("is-invalid");
             invalid.push(input);
-          } else if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            missing.push(name);
+          } else if (name === "email" && !emailRe.test(val)) {
             const field = input.closest(".field");
             if (field) field.classList.add("is-invalid");
             invalid.push(input);
@@ -311,9 +354,9 @@ export default function SiteEffects({ children }) {
         });
         if (invalid.length) {
           showError(
-            invalid.some((el) => el.name === "email" && el.value.trim())
-              ? "Please enter a valid email address."
-              : "Please complete the required fields so we can get back to you: Name, Phone number, Vehicle and service needed. The message field is optional."
+            missing.length
+              ? formatMissingMessage(missing)
+              : "Please enter a valid email address."
           );
           invalid[0].focus();
           return;
